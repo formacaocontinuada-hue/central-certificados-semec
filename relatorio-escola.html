@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório da escola | Área da Escola | Portal SEMEC</title>
+  <meta name="description" content="Relatório dos certificados 2026 das pessoas da escola, com a lista da Etapa II.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/central-integration.css?v=20261020-lista3">
+  <link rel="icon" type="image/png" href="assets/marca/icone-64.png?v=20261020">
+  <style>
+    /* Relatório da escola (01/12/2026) — só desta página. */
+    .re-escolha { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .re-escolha label { display: grid; gap: 6px; color: #092e5e; font-weight: 800; flex: 1 1 260px; min-width: 0; }
+    .re-escolha select, .re-busca input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #afc4da; border-radius: 10px; background: #fff; color: #092e5e; font: inherit; font-weight: 600; }
+    .re-escolha label[hidden] { display: none; }
+    [data-re-relatorio], [data-re-relatorio] > section, .re-tabela-wrap, [data-re-e2], [data-re-pessoas] { max-width: 100%; min-width: 0; }
+    [data-re-relatorio]:not([hidden]) { display: grid; gap: inherit; }
+    .re-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .re-card { padding: 12px 14px; border-radius: 12px; background: #f3f7fb; border: 1px solid #d7e3ef; }
+    .re-card b { display: block; font-size: 1.5rem; color: #092e5e; }
+    .re-card span { color: #31496d; font-size: 0.86rem; font-weight: 700; }
+    .re-tabela-wrap { overflow-x: auto; border: 1px solid #d7e3ef; border-radius: 12px; }
+    .re-tabela { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: #31496d; }
+    .re-tabela th, .re-tabela td { padding: 8px 10px; border-bottom: 1px solid #e3ebf3; text-align: left; vertical-align: top; }
+    .re-tabela th { background: #f3f7fb; color: #092e5e; font-weight: 800; white-space: nowrap; }
+    .re-tabela td.c, .re-tabela th.c { text-align: center; }
+    .re-tabela tr.re-alerta td { background: #fff8e6; }
+    .re-sim { color: #17623a; font-weight: 800; }
+    .re-nao { color: #9aa9bb; }
+    .re-aviso { display: block; color: #8a5a00; font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+    .re-legenda { color: #607793; font-size: 0.84rem; margin: 8px 0 0; }
+    .re-busca { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .re-busca input { flex: 1 1 220px; }
+    .re-texto p, .re-texto li { color: #31496d; line-height: 1.5; }
+    .re-destaque { padding: 12px 14px; border-radius: 12px; background: #edf5ff; border: 1px solid #c9dcf2; color: #092e5e; }
+    .re-msg { padding: 10px 12px; border-radius: 10px; font-weight: 700; background: #ffefed; color: #89312a; }
+    .re-vazio { padding: 18px; border: 1px dashed #c9d7e6; border-radius: 12px; color: #607793; text-align: center; }
+    .re-so-impressao { display: none; }
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      .server-sidebar, .server-topbar, .server-footer, .server-backdrop, [data-re-nao-imprime], .skip-link { display: none !important; }
+      .server-layout, .server-workspace, .server-main, .server-content { display: block !important; margin: 0 !important; padding: 0 !important; width: auto !important; }
+      .server-section { break-inside: auto; box-shadow: none !important; border: 0 !important; padding: 0 0 10px !important; }
+      .re-tabela-wrap { overflow: visible; border: 0; }
+      .re-tabela { font-size: 9pt; }
+      .re-tabela tr { break-inside: avoid; }
+      .re-so-impressao { display: block; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="server-home-page school-area-page school-dashboard-page" data-servidor-protected>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <div class="server-layout" data-server-app>
+    
+    <aside class="server-sidebar" id="server-sidebar" aria-label="Menu da Área da Escola">
+      <div class="server-sidebar__brand">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-central-main-logo alt="Identidade do Portal SEMEC">
+        <div><strong>Portal SEMEC</strong><span>Área da Escola</span></div>
+      </div>
+
+      <nav class="server-nav" aria-label="Navegação da Central de Certificados">
+        <!-- Mesmo menu das áreas do Portal SEMEC (portalsemec_tgamt). Itens data-nav-area="semec" aparecem só para contas da SEMEC (js/app.js). -->
+        <div class="server-nav__group">
+          <p>Principal</p>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Página inicial do Portal</a>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/escola.html" data-nav-area="escola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início da Escola</a>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/semec.html" data-nav-area="semec" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início da SEMEC</a>
+          <a data-so-central href="index.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-2.5 5 2.5-1.5-8"/></svg>Central de Certificados</a>
+          <a data-so-central href="eventos-certificados.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 14l2 2 4-4"/></svg>Eventos com certificado</a>
+          <a data-so-central href="pedidos-correcao.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Pedidos de correção</a>
+          <a data-so-central class="is-active" aria-current="page" href="relatorio-escola.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Relatório da escola</a>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/calendario.html" data-nav-area="escola"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário Escolar</a>
+          <a href="https://script.google.com/a/macros/edu.tangaradaserra.mt.gov.br/s/AKfycbwasIQGHfuKFS9zlfo5iAREdpAFfWDIMO6jCYn1LVoOnVvfXzui8xbe-nSWyOEWgVIB/exec" data-nav-area="semec" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Gerador de Calendário</a>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/escola.html" data-nav-area="semec" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/></svg>Visão da Escola</a>
+          <a data-so-central href="https://script.google.com/a/macros/edu.tangaradaserra.mt.gov.br/s/AKfycbzumsOhienpriMj203mudAPjraGwO1_xe8F3ZutcN-skfU3K3jpUY2nvHsfmuCCDF3_dw/exec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11h5M18.5 8.5v5"/></svg>Quadro de servidores</a>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/formador.html" data-nav-area="semec" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/><path d="M18 8h2v12H8"/></svg>Área do Formador</a>
+          <a href="https://script.google.com/a/macros/edu.tangaradaserra.mt.gov.br/s/AKfycbwHRyY3rusynNpVf6PE1_JzXTca9-o8BG9WMfubRR_HABe8bqDoiIS0uqX7zT0Kg4LYbQ/exec" data-nav-area="semec" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Área do Administrador</a>
+          <a href="https://formacaocontinuada-hue.github.io/portalsemec_tgamt/formador.html" data-so-de="formador" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início do Formador</a>
+          <a href="https://script.google.com/a/macros/edu.tangaradaserra.mt.gov.br/s/AKfycbwkUtTzOueOtOcd8ygmNj5_ojuWpq5Ga5sMVRsgke48nu8tdvNj5ISU06x4ScUqJoKf/exec" data-so-de="formador" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/><path d="M18 8h2v12H8"/></svg>Área do Formador</a>
+          <a href="https://script.google.com/a/macros/edu.tangaradaserra.mt.gov.br/s/AKfycbwHRyY3rusynNpVf6PE1_JzXTca9-o8BG9WMfubRR_HABe8bqDoiIS0uqX7zT0Kg4LYbQ/exec?tela=evento" data-so-de="formador" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-2.5 5 2.5-1.5-8"/></svg>Gerar certificados</a>
+        </div>
+
+        <div class="server-nav__group">
+          <p>Funções adicionais</p>
+          <a href="https://formacaocontinuada-hue.github.io/tangara-sorteia/" data-leva-de><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M10 7v10"/></svg>Tangará Sorteia</a>
+          <a href="https://formacaocontinuada-hue.github.io/calculadora-etapa1/" data-leva-de><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculadora da Etapa I</a>
+        </div>
+
+        <div class="server-nav__group">
+          <p>Assistência</p>
+          <a href="entrar-em-contato.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Entrar em contato</a>
+          <a href="politica-privacidade.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/></svg>Política de Privacidade</a>
+          <a href="acessibilidade.html" data-preserve-school><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8h14M12 8v6M9 21l3-7 3 7"/></svg>Acessibilidade</a>
+        </div>
+
+        <div class="server-nav__group server-nav__group--account" data-so-central>
+          <p>Conta</p>
+          <button type="button" data-server-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sair</button>
+        </div>
+      </nav>
+    </aside>
+
+    <button class="server-backdrop" type="button" aria-label="Fechar menu" data-server-backdrop hidden></button>
+    <div class="server-workspace">
+      
+      <header class="server-topbar">
+        <div class="server-topbar__left">
+          <button class="server-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="server-sidebar" aria-expanded="false" data-server-menu-toggle>
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+          <div><p>Área da Escola / Relatório da escola</p><h1>Relatório da escola</h1></div>
+        </div>
+        <div class="server-topbar__actions">
+          <div class="server-user-summary" aria-label="Conta institucional autenticada">
+            <span class="server-avatar server-avatar--school"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" data-school-avatar-img></span>
+            <div><strong data-school-name-topbar>Identificando unidade...</strong><span data-account-kind>Conta institucional</span></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="server-main" id="conteudo-principal" tabindex="-1">
+        <div class="server-content school-dashboard-content school-page-content">
+          
+<section class="school-page-heading school-page-heading--training" data-re-nao-imprime>
+  <div class="school-page-heading__content">
+    <p class="server-kicker">Certificados 2026</p>
+    <h2>Relatório da escola</h2>
+    <p>Confira os certificados de quem está na escola: a lista da Etapa II que a escola enviou, ao lado do certificado que saiu, e os demais certificados de cada pessoa. Dá para imprimir ou salvar em PDF.</p>
+  </div>
+</section>
+
+<section class="server-section school-card" data-re-nao-imprime>
+  <div class="re-escolha">
+    <label data-re-escola-campo hidden><span>Escola</span><select data-re-escola><option value="">Escolha a escola…</option></select></label>
+    <button class="server-button server-button--primary" type="button" data-re-gerar>Gerar relatório</button>
+    <button class="server-button server-button--ghost" type="button" data-re-imprimir hidden>Imprimir / salvar PDF</button>
+  </div>
+  <p class="re-legenda">O relatório é feito na hora, com os dados atuais. Por proteção de dados, o CPF não aparece.</p>
+  <div data-re-msg></div>
+</section>
+
+<div data-re-relatorio hidden>
+  <section class="server-section school-card">
+    <div class="re-so-impressao"><p class="server-kicker">Portal SEMEC · Central de Certificados</p></div>
+    <div class="server-section-heading"><div><p class="server-kicker">Resumo</p><h2 data-re-titulo>Certificados 2026</h2></div></div>
+    <p class="re-legenda" data-re-gerado></p>
+    <div class="re-cards" data-re-cards></div>
+  </section>
+
+  <section class="server-section school-card" aria-labelledby="re-t-e2">
+    <div class="server-section-heading"><div><p class="server-kicker">Etapa II — Formação no centro</p><h2 id="re-t-e2">Lista da escola × certificado</h2></div></div>
+    <p class="re-legenda">Cada encontro mostra o que está marcado na lista de presença enviada pela escola (✓ participou, – não marcado). As horas do certificado vêm dessa lista.</p>
+    <div data-re-e2></div>
+  </section>
+
+  <section class="server-section school-card" aria-labelledby="re-t-outros">
+    <div class="server-section-heading"><div><p class="server-kicker">Por pessoa</p><h2 id="re-t-outros">Todos os certificados de 2026</h2></div></div>
+    <div class="re-busca" data-re-nao-imprime>
+      <input type="search" placeholder="Procurar pelo nome" aria-label="Procurar pelo nome" data-re-busca>
+      <label><input type="checkbox" data-re-so-avisos> Só quem tem aviso</label>
+    </div>
+    <div data-re-pessoas></div>
+    <p class="re-legenda">Etapa III conta palestras, seminários, SITAVE e outros eventos da SEMEC. Entram as pessoas da lista da Etapa II e as que têm atuação na escola no cadastro.</p>
+  </section>
+
+  <section class="server-section school-card re-texto" aria-labelledby="re-t-porque">
+    <div class="server-section-heading"><div><p class="server-kicker">Entenda</p><h2 id="re-t-porque">Por que a carga horária pode parecer errada</h2></div></div>
+    <ul>
+      <li><strong>Etapa II:</strong> as horas saem da lista de presença que a escola enviou. Encontro sem marcação de participação não conta.</li>
+      <li><strong>Etapa I (Formação em Rede):</strong> as horas são a soma dos eventos em que a pessoa registrou presença. Cada evento é um período.</li>
+      <li><strong>Etapa III:</strong> cada palestra ou seminário tem o seu próprio certificado. Não somam no certificado da Etapa II.</li>
+      <li>Certificado que não aparece pode estar com o nome ou o CPF diferente do cadastro.</li>
+    </ul>
+  </section>
+
+  <section class="server-section school-card re-texto" aria-labelledby="re-t-pedir">
+    <div class="server-section-heading"><div><p class="server-kicker">Correção</p><h2 id="re-t-pedir">Como pedir correção</h2></div></div>
+    <p class="re-destaque"><strong>Quem pede a correção é a coordenação da escola, e não cada servidor.</strong> Conforme a Instrução Normativa nº 005/2026 (Art. 8º e Art. 10, parágrafo único), o registro da frequência da formação no centro é responsabilidade da coordenação, e esse registro é a base da certificação.</p>
+    <ol>
+      <li>Confira a lista acima e separe os casos.</li>
+      <li>Para um certificado que já saiu: abra a <a href="index.html" data-preserve-school>Central</a>, procure a pessoa e use <strong>Corrigir</strong>.</li>
+      <li>Para quem participou e não recebeu: use <a href="pedidos-correcao.html" data-preserve-school>Pedidos de correção</a>, opção “Estava no evento e o certificado não saiu”.</li>
+      <li>Acompanhe a resposta em Pedidos de correção.</li>
+    </ol>
+  </section>
+</div>
+
+          <footer class="server-footer">
+            <strong>Portal SEMEC</strong>
+            <span>Secretaria Municipal de Educação de Tangará da Serra</span>
+            <nav aria-label="Rodapé interno">
+              <a href="politica-privacidade.html" data-preserve-school>Política de Privacidade</a>
+              <a href="entrar-em-contato.html" data-preserve-school>Entrar em contato</a>
+              <a href="acessibilidade.html" data-preserve-school>Acessibilidade</a>
+            </nav>
+          </footer>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="server-modal server-modal--floating school-dialog" role="dialog" aria-modal="true" aria-labelledby="school-dialog-title" data-school-dialog hidden>
+    <div class="server-modal__panel server-modal__panel--floating" tabindex="-1">
+      <button class="server-floating-close" type="button" aria-label="Fechar" data-dialog-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      <p class="server-kicker" data-dialog-kicker>Área da Escola</p>
+      <h2 id="school-dialog-title" data-dialog-title>Informação</h2>
+      <div class="server-floating-body" data-dialog-body></div>
+      <div class="server-modal__actions" data-dialog-actions></div>
+    </div>
+  </div>
+
+
+  <div class="server-modal" role="dialog" aria-modal="true" aria-labelledby="server-logout-title" data-server-logout-dialog hidden>
+    <div class="server-modal__panel" tabindex="-1">
+      <h2 id="server-logout-title">Sair da Central de Certificados?</h2>
+      <p>Você precisará entrar novamente para acessar os certificados da unidade.</p>
+      <div class="server-modal__actions">
+        <button class="server-button server-button--primary" type="button" data-server-logout-cancel>Continuar na Central</button>
+        <button class="server-button server-button--ghost" type="button" data-server-logout-confirm>Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="server-placeholder-main" data-central-logged-out hidden>
+    <div class="server-placeholder-card">
+      <p class="server-kicker">Central de Certificados</p>
+      <h1>Sessão encerrada</h1>
+      <p>O acesso institucional foi encerrado nesta prévia da interface.</p>
+      <button class="server-button server-button--primary" type="button" data-central-enter-again>Entrar novamente</button>
+    </div>
+  </section>
+
+  <script src="js/logos.js?v=20261020"></script>
+  <script src="js/escolas.js"></script>
+  <script src="js/formacoes.js"></script>
+  <script src="js/backend.js"></script>
+  <script src="js/volta.js?v=20261125"></script>
+  <script src="js/app.js?v=20261125-rotas"></script>
+  <script src="js/relatorio.js?v=20261201"></script>
+</body>
+</html>
