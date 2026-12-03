@@ -124,6 +124,49 @@
     return;
   }
 
+  // Serviço novo e separado (lê uma cópia do registro; não trava quando o
+  // registro está ocupado). Tenta 2 vezes antes de mostrar erro.
+  const jsonpUrl = String(config.VALIDACAO_URL || '').trim();
+  if (jsonpUrl) {
+    const tentar = (tentativa) => {
+      const nome = '__validacaoSemec' + Date.now() + tentativa;
+      const tag = document.createElement('script');
+      let feito = false;
+      const limpar = () => {
+        feito = true;
+        window.clearTimeout(espera);
+        try { delete window[nome]; } catch (_) { window[nome] = undefined; }
+        tag.remove();
+      };
+      const falhou = () => {
+        if (feito) return;
+        limpar();
+        if (tentativa < 2) { tentar(tentativa + 1); return; }
+        renderLocalError(
+          'ERRO',
+          'Validação temporariamente indisponível',
+          'O serviço não respondeu agora. Isso não significa que o certificado seja inválido. Tente novamente em alguns minutos.'
+        );
+      };
+      const espera = window.setTimeout(falhou, 25000);
+      window[nome] = (resultado) => {
+        if (feito) return;
+        limpar();
+        renderResult(resultado || {});
+      };
+      const u = new URL(jsonpUrl);
+      u.searchParams.set('id', id);
+      u.searchParams.set('hash', hash);
+      u.searchParams.set('callback', nome);
+      tag.src = u.href;
+      tag.async = true;
+      tag.onerror = falhou;
+      document.body.appendChild(tag);
+    };
+    tentar(1);
+    return;
+  }
+
   let timeoutId = null;
   let iframe = null;
 
@@ -168,9 +211,9 @@
     renderLocalError(
       'ERRO',
       'Validação temporariamente indisponível',
-      'O serviço não respondeu dentro do tempo esperado. Tente novamente em alguns instantes.'
+      'O serviço não respondeu agora. Isso não significa que o certificado seja inválido. Tente novamente em alguns minutos.'
     );
-  }, 15000);
+  }, 25000);
 
   iframe = document.createElement('iframe');
   const url = new URL(webappUrl);
