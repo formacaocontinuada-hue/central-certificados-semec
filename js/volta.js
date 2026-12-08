@@ -15,9 +15,9 @@
 
   var PORTAL = 'https://formacaocontinuada-hue.github.io/portalsemec_tgamt/';
   var AREAS = {
-    escola: { pagina: 'escola.html', nome: 'Área da Escola' },
+    escola: { pagina: '../area-da-escola/', nome: 'Área da Escola' },
     semec: { pagina: 'semec.html', nome: 'Área da SEMEC' },
-    formador: { pagina: 'formador.html', nome: 'Área do Formador' },
+    formador: { pagina: '../area-do-formador/', nome: 'Área do Formador' },
     publico: { pagina: 'index.html', nome: 'Portal SEMEC' }
   };
 
